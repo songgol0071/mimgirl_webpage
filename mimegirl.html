@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마임걸 — 캐릭터 프로필</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --dark-mid: #1a1a1a;
+      --mid: #222222;
+      --gray: #555555;
+      --light-gray: #888888;
+      --pale: #cccccc;
+      --white: #f5f5f5;
+      --accent: #e8e0d0;
+      --stripe: #1e1e1e;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(180deg, #000 0%, #0d0d0d 60%, #111 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 38px,
+          rgba(255,255,255,0.012) 38px,
+          rgba(255,255,255,0.012) 40px
+        );
+      pointer-events: none;
+    }
+
+    .spotlight {
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-face {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--mid);
+      border: 2px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero-face::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .face-svg {
+      width: 100px;
+      height: 100px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--light-gray);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      margin-top: 1.2rem;
+      font-size: 0.95rem;
+      color: var(--light-gray);
+      letter-spacing: 0.12em;
+    }
+
+    .hero-tagline {
+      margin-top: 2.5rem;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1rem;
+      color: var(--pale);
+      text-align: center;
+      max-width: 420px;
+      line-height: 1.9;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 1.2rem 2rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--gray);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--gray));
+      animation: scrolldown 2s ease-in-out infinite;
+    }
+
+    @keyframes scrolldown {
+      0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50%  { opacity: 1; }
+      100% { opacity: 0; transform: scaleY(1); transform-origin: top; }
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem 6rem;
+    }
+
+    /* ── Profile card ── */
+    .profile-card {
+      margin-top: 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .profile-label {
+      background: var(--dark-mid);
+      padding: 0.9rem 1.4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--light-gray);
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .profile-value {
+      background: var(--dark);
+      padding: 0.9rem 1.4rem;
+      font-size: 0.9rem;
+      color: var(--pale);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .profile-card .profile-label:last-of-type,
+    .profile-card .profile-value:last-of-type {
+      border-bottom: none;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-top: 5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-num {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .section-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+
+    .section-body {
+      font-size: 0.93rem;
+      color: var(--pale);
+      line-height: 2;
+    }
+
+    .section-body p + p {
+      margin-top: 1em;
+    }
+
+    /* ── Appearance visual ── */
+    .appearance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .appearance-item {
+      background: var(--dark-mid);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 2px;
+      padding: 1.2rem 1.4rem;
+    }
+
+    .appearance-item-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+    }
+
+    .appearance-item-val {
+      font-size: 0.88rem;
+      color: var(--pale);
+      line-height: 1.7;
+    }
+
+    /* ── Ability block ── */
+    .ability-block {
+      background: var(--dark-mid);
+      border-left: 2px solid rgba(255,255,255,0.2);
+      border-radius: 0 2px 2px 0;
+      padding: 1.8rem 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .ability-name {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .ability-desc {
+      font-size: 0.9rem;
+      color: var(--pale);
+      line-height: 2;
+    }
+
+    /* ── Weakness block ── */
+    .weakness-block {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 2px;
+      padding: 1.8rem 2rem;
+      margin-top: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .weakness-block::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    }
+
+    /* ── Quote ── */
+    .quote-section {
+      margin-top: 5rem;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+    }
+
+    .quote-section::before,
+    .quote-section::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .quote-section::before { top: 0; }
+    .quote-section::after  { bottom: 0; }
+
+    .quote-mark {
+      font-size: 4rem;
+      line-height: 0.5;
+      color: rgba(255,255,255,0.08);
+      font-family: Georgia, serif;
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    .quote-text {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      color: var(--white);
+      line-height: 1.9;
+      letter-spacing: 0.04em;
+    }
+
+    .quote-sub {
+      margin-top: 1.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ── Keywords ── */
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+
+    .keyword {
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 0.4rem 1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light-gray);
+      border-radius: 1px;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .keyword:hover {
+      border-color: rgba(255,255,255,0.35);
+      color: var(--white);
+    }
+
+    /* ── Stripe decoration ── */
+    .stripe-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--white) 0px,
+        var(--white) 10px,
+        var(--black) 10px,
+        var(--black) 20px
+      );
+      opacity: 0.15;
+      margin: 4rem 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .footer-name {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+    }
+
+    /* ── Past timeline ── */
+    .timeline {
+      position: relative;
+      margin-top: 1.5rem;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 2rem 1.5rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 0.5rem;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gray);
+      transform: translateX(calc(50% - 0.5px));
+    }
+
+    .timeline-text {
+      font-size: 0.9rem;
+      color: var(--pale);
+      line-height: 2;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .profile-card {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-label {
+        border-bottom: none;
+        padding-bottom: 0.2rem;
+      }
+
+      .profile-value {
+        padding-top: 0.2rem;
+      }
+
+      .appearance-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="spotlight"></div>
+
+    <div class="hero-face">
+      <!-- Mime face SVG -->
+      <svg class="face-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Face base -->
+        <circle cx="50" cy="54" r="34" fill="#e8e0d0" />
+        <!-- Left eye -->
+        <ellipse cx="38" cy="48" rx="5" ry="6" fill="#111" />
+        <!-- Right eye -->
+        <ellipse cx="62" cy="48" rx="5" ry="6" fill="#111" />
+        <!-- Left tear mark -->
+        <path d="M37 54 Q35 60 36 66" stroke="#111" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Right tear mark -->
+        <path d="M63 54 Q65 60 64 66" stroke="#111" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Mouth — neutral -->
+        <path d="M42 70 Q50 68 58 70" stroke="#111" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <!-- Beret -->
+        <ellipse cx="50" cy="22" rx="26" ry="10" fill="#111"/>
+        <rect x="24" y="18" width="52" height="6" rx="3" fill="#111"/>
+        <!-- Beret button -->
+        <circle cx="50" cy="14" r="3" fill="#333"/>
+        <!-- Hair -->
+        <path d="M20 38 Q16 50 18 62" stroke="#222" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M80 38 Q84 50 82 62" stroke="#222" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+
+    <p class="hero-tag">Character Profile</p>
+    <h1 class="hero-title">마임걸</h1>
+    <p class="hero-subtitle">Yu Harin · 유하린 · 22세</p>
+
+    <p class="hero-tagline">
+      말하지 않는 소녀가,<br>보이지 않는 힘으로 세상을 지키는 이야기.
+    </p>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      scroll
+    </div>
+  </section>
+
+  <!-- ── Main ── -->
+  <main>
+
+    <!-- Profile card -->
+    <div class="profile-card">
+      <div class="profile-label">이름</div>
+      <div class="profile-value">마임걸 (유하린)</div>
+
+      <div class="profile-label">나이</div>
+      <div class="profile-value">22세</div>
+
+      <div class="profile-label">키</div>
+      <div class="profile-value">164 cm</div>
+
+      <div class="profile-label">성별</div>
+      <div class="profile-value">여성</div>
+
+      <div class="profile-label">직업</div>
+      <div class="profile-value">거리 공연가 / 비밀 해결사</div>
+
+      <div class="profile-label">장르</div>
+      <div class="profile-value">판타지 · 미스터리 · 도시 히어로물</div>
+    </div>
+
+    <!-- 기본 콘셉트 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <div class="section-line"></div>
+        <h2 class="section-title">기본 콘셉트</h2>
+      </div>
+      <div class="section-body">
+        <p>
+          <strong style="color:var(--white)">마임걸</strong>은 말을 하지 않는 거리 공연가처럼 보이지만,
+          실제로는 소리 없는 움직임으로 세상의 균열을 감지하고 막아내는 캐릭터다.
+          그녀는 보이지 않는 벽, 줄, 문, 상자 같은 마임 동작을 실제 능력처럼 구현할 수 있다.
+        </p>
+        <p>
+          사람들은 그녀를 단순한 퍼포머라고 생각하지만, 밤이 되면 도심의 어두운 골목에서
+          범죄자와 괴이한 존재들을 조용히 제압한다.
+        </p>
+      </div>
+    </div>
+
+    <!-- 외형 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <div class="section-line"></div>
+        <h2 class="section-title">외형</h2>
+      </div>
+      <div class="section-body">
+        <p>
+          하얀 얼굴 분장에 검은 눈물 모양 페인팅을 하고 있으며,
+          짧은 단발머리와 검은 베레모가 특징이다.
+        </p>
+      </div>
+      <div class="appearance-grid">
+        <div class="appearance-item">
+          <div class="appearance-item-label">상의</div>
+          <div class="appearance-item-val">흰색과 검은색 스트라이프<br>클래식 마임 복장</div>
+        </div>
+        <div class="appearance-item">
+          <div class="appearance-item-label">하의</div>
+          <div class="appearance-item-val">움직이기 편한<br>검은 멜빵바지</div>
+        </div>
+        <div class="appearance-item">
+          <div class="appearance-item-label">분장</div>
+          <div class="appearance-item-val">하얀 얼굴 분장<br>검은 눈물 페인팅</div>
+        </div>
+        <div class="appearance-item">
+          <div class="appearance-item-label">분위기</div>
+          <div class="appearance-item-val">평상시엔 귀엽고 장난기 있음<br>전투 시 무표정·압박감</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 성격 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <div class="section-line"></div>
+        <h2 class="section-title">성격</h2>
+      </div>
+      <div class="section-body">
+        <p>
+          겉으로는 밝고 익살스럽지만, 실제로는 말수가 거의 없고 속마음을 쉽게 드러내지 않는다.
+          대신 표정, 손짓, 몸짓으로 감정을 표현한다.
+        </p>
+        <p>
+          상처받은 사람을 보면 그냥 지나치지 못하며, 특히 말하지 못하거나
+          목소리를 잃은 사람들에게 강한 연민을 가진다.
+        </p>
+      </div>
+    </div>
+
+    <div class="stripe-bar"></div>
+
+    <!-- 능력 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <div class="section-line"></div>
+        <h2 class="section-title">능력</h2>
+      </div>
+      <div class="ability-block">
+        <div class="ability-name">무언의 현실화</div>
+        <div class="ability-desc">
+          <p>마임으로 표현한 물체나 공간을 잠시 현실처럼 만들어낸다.</p>
+          <p style="margin-top:1em">
+            허공에 벽을 짚으면 실제로 투명한 벽이 생기고,
+            보이지 않는 줄을 당기면 멀리 있는 물체나 사람을 끌어당길 수 있다.
+          </p>
+          <p style="margin-top:1em">
+            단, 능력을 사용할 때는 반드시 <strong style="color:var(--white)">정확한 동작과 집중력</strong>이 필요하다.
+            감정이 흔들리면 만들어낸 구조물이 쉽게 깨진다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 약점 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <div class="section-line"></div>
+        <h2 class="section-title">약점</h2>
+      </div>
+      <div class="weakness-block">
+        <div class="section-body">
+          <p>
+            마임걸은 <strong style="color:var(--white)">말을 하면 능력이 약해진다.</strong><br>
+            정확히는, 목소리를 낼수록 그녀가 만들어내는 '무언의 세계'가 흐려진다.
+          </p>
+          <p>
+            그래서 정말 중요한 순간이 아니면 절대 말하지 않는다.<br>
+            그녀가 입을 여는 장면은 곧 캐릭터의 감정이 폭발하는 <strong style="color:var(--white)">결정적인 순간</strong>이다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 과거 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <div class="section-line"></div>
+        <h2 class="section-title">과거</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-text">
+            어릴 적 하린은 무대 배우였던 어머니를 따라 극장을 드나들며 자랐다.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-text">
+            어느 날, 공연 도중 발생한 의문의 사고로 어머니가 사라지고,
+            하린은 충격으로 말을 잃었다.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-text">
+            그 후 그녀는 어머니가 남긴 낡은 <strong style="color:var(--white)">마임 노트</strong>를 발견한다.
+            그 노트에는 단순한 공연 기술이 아니라,
+            보이지 않는 세계를 다루는 비밀스러운 동작들이 기록되어 있었다.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-text">
+            하린은 그 기술을 익히며 어머니의 실종과 도시 곳곳에서 일어나는
+            이상한 사건들이 연결되어 있음을 알게 된다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 목표 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <div class="section-line"></div>
+        <h2 class="section-title">목표</h2>
+      </div>
+      <div class="section-body">
+        <p>
+          마임걸의 목표는 <strong style="color:var(--white)">어머니가 사라진 진실을 찾는 것</strong>이다.
+          동시에 자신처럼 목소리를 잃은 사람들,
+          아무도 들어주지 않는 사람들을 대신해 세상과 싸운다.
+        </p>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-section">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">들리지 않아도…<br>존재하지 않는 건 아니야.</p>
+      <p class="quote-sub">마임걸 — 상징 대사</p>
+    </div>
+
+    <!-- 키워드 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <div class="section-line"></div>
+        <h2 class="section-title">캐릭터 키워드</h2>
+      </div>
+      <div class="keywords">
+        <span class="keyword">침묵</span>
+        <span class="keyword">거리 공연</span>
+        <span class="keyword">투명한 벽</span>
+        <span class="keyword">잃어버린 목소리</span>
+        <span class="keyword">무언의 히어로</span>
+        <span class="keyword">도시 판타지</span>
+        <span class="keyword">미스터리</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-name">마임걸 · Mime Girl</div>
+      <div class="footer-sub">Character Profile · 유하린 · 22세</div>
+    </div>
+  </footer>
+
+</body>
+</html>
